@@ -19,6 +19,7 @@ clockwise, because the watch can scale a picture on a canvas but not turn it.
 | 32, 34 | u16 | bytes per MP3 frame, its duration in 10 us |
 | 36, 38 | u16 | shape of the picture, w : h |
 | 40 | u32 | bytes of the largest picture |
+| 44 | u32 | number of this clip, the same in every copy (phone app and Sync); 0: none |
 | 48, 52 | u32 | thumbnail PNG: offset, length |
 | 56, 60 | u32 | title, UTF-8: offset, length |
 | 64 | u32[6] a scene | first picture; offset of its 256 colours (u32 each, 0xRRGGBB); upright PNG: offset, length; turned PNG: offset, length |

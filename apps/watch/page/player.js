@@ -9,6 +9,7 @@ import * as ui from '@zos/ui'
 import { getVolume, playAudio, setVolume, stopAudio } from '../lib/audio'
 import { clock, listClips } from '../lib/clips'
 import { CELL, LINE, digit, label } from '../lib/label'
+import { keepPlace, placeOf } from '../lib/places'
 import { createPlayer } from '../lib/player'
 
 const { width: W, height: H } = getDeviceInfo()
@@ -95,9 +96,10 @@ Page({
         if (p !== 'error') this.say(p === 'buffer' && q ? 'Loading' : '', q)
         this.playing = p === 'play' || p === 'buffer' || p === 'sound'
         if (this.open) this.which()
+        if (p === 'pause' || p === 'done') this.keep()
         if (p === 'done') this.controls(true, true)
       },
-      time: (s) => { const t = Math.floor(s); if (t !== this.sec) { this.sec = t; this.tickText() } },
+      time: (s) => { const t = Math.floor(s); if (t !== this.sec) { this.sec = t; this.tickText(); if (t % 60 === 59) this.keep() } },
       error: (m) => this.say(m === 'storage full' ? 'Storage is full' : 'Cannot play this video'),
     })
     try { onGesture({ callback: (g) => this.gesture(g) }) } catch (e) {}
@@ -240,7 +242,13 @@ Page({
     this.see(w.waitTrack, bar); this.see(w.waitFill, bar)
   },
 
+  /** Remember where this video is: when it pauses, when it is left, and once a minute in case the watch stops. */
+  keep() {
+    const p = this.player
+    if (this.shape && this.length && p && p.phase !== 'error' && p.phase !== 'idle') keepPlace(this.clip.id, p.position, this.length)
+  },
   start(c) {
+    this.keep()
     this.failed = false
     this.clip = c || this.clip
     this.shape = this.box2 = null
@@ -248,7 +256,7 @@ Page({
     this.sec = -1
     this.said = ''
     try {
-      this.shape = this.player.load(c.path, c.asset, c.id)
+      this.shape = this.player.load(c.path, c.asset, c.id, placeOf(c.id))
       this.length = this.shape.duration
     } catch (e) { console.log('rect: ' + e) }
     this.widgets()
@@ -397,7 +405,7 @@ Page({
   onDestroy() {
     for (const t of [this.hide, this.press, this.hudTimer, this.soon]) if (t) clearTimeout(t)
     try { offGesture() } catch (e) {}
-    if (this.player) this.player.unload()
+    if (this.player) { this.keep(); this.player.unload() }
     try { resetPageBrightTime() } catch (e) {}
     try { resetDropWristScreenOff() } catch (e) {}
   },

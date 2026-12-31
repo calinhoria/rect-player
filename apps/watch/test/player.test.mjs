@@ -147,6 +147,15 @@ test('a jump lands on the nearest start of a scene; another view goes on in the 
   w.player.resume(); w.playing(); w.run(300); assert.equal(w.player.info.scene, s)
 })
 
+test('a video left in the middle goes on in the scene it was in', () => {
+  const w = watch(), i = v.table[2 * 6] + 30
+  w.player.load('film', false, 'film1', i / v.fps); w.player.view(w.stage()); w.playing()
+  assert.equal(w.player.info.scene, 2); assert.ok(Math.abs(w.player.position - v.table[2 * 6] / v.fps) < 0.1)
+  const f = +/_(\d+)\.mp3$/.exec(w.sounds.at(-1))[1]
+  assert.ok(Math.abs((f * v.audioFrameUs) / 1e6 - v.table[2 * 6] / v.fps) < 0.1, 'the sound too')
+  w.player.load('film', false, 'film1', 999); w.player.view(w.stage()); w.playing() // a place that cannot be
+})
+
 test('a watch that is too slow leaves out scenes and never the sound', () => {
   for (const rect of [0.16, 0.3]) {
     const w = watch({ rect })

@@ -44,4 +44,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+## LAME 3.100
 
+The MP3 encoder in the phone app, https://lame.sourceforge.io. Its source is in apps/phone/native/lame, unchanged except for
+config.h, which stands in for its configure script. License: GNU LGPL version 2, see apps/phone/native/lame/COPYING.

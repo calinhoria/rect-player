@@ -10,14 +10,21 @@ enum { W = 432, H = 240, N = W * H, M = 24000 };
 static const float WT[3] = {1.7320508f, 2.2360680f, 1.4142136f};
 static uint32_t seed = 1; static uint32_t rnd(void) { seed ^= seed << 13; seed ^= seed >> 17; return seed ^= seed << 5; }
 static float cx[256], cy[256], cz[256];
+typedef float F4 __attribute__((vector_size(16))); typedef int32_t I4 __attribute__((vector_size(16)));
+static float c4[64][3][4]; // the colours, four at a time
+static void ready(int k) { for (int i = 0; i < k; i++) { c4[i / 4][0][i & 3] = cx[i]; c4[i / 4][1][i & 3] = cy[i]; c4[i / 4][2][i & 3] = cz[i]; } }
 static int nearest(float x, float y, float z, int k) {
-  float d[256]; for (int i = 0; i < k; i++) { float a = x - cx[i], b = y - cy[i], c = z - cz[i]; d[i] = a * a + b * b + c * c; }
-  int m = 0; for (int i = 1; i < k; i++) if (d[i] < d[m]) m = i; return m;
+  F4 m = {1e30f, 1e30f, 1e30f, 1e30f}; I4 at = {0, 0, 0, 0}, i = {0, 1, 2, 3};
+  for (int q = 0; q < k / 4; q++, i += 4) {
+    F4 a, b, c; memcpy(&a, c4[q][0], 16); memcpy(&b, c4[q][1], 16); memcpy(&c, c4[q][2], 16); a -= x; b -= y; c -= z;
+    F4 d = a * a + b * b + c * c; I4 less = d < m; at = (less & i) | (~less & at); m = (F4)((less & (I4)d) | (~less & (I4)m));
+  }
+  int b = 0; for (int j = 1; j < 4; j++) if (m[j] < m[b] || (m[j] == m[b] && at[j] < at[b])) b = j; return at[b];
 }
 static void fit(float (*p)[3], int m, int k, unsigned char *out) {
   for (int i = 0; i < k; i++) { float *q = p[rnd() % m]; cx[i] = q[0]; cy[i] = q[1]; cz[i] = q[2]; }
   for (int t = 0; t < 10; t++) {
-    static double s[256][3]; static int n[256]; memset(s, 0, sizeof s); memset(n, 0, sizeof n);
+    static double s[256][3]; static int n[256]; memset(s, 0, sizeof s); memset(n, 0, sizeof n); ready(k);
     for (int i = 0; i < m; i++) { int c = nearest(p[i][0], p[i][1], p[i][2], k); n[c]++; for (int j = 0; j < 3; j++) s[c][j] += p[i][j]; }
     for (int i = 0; i < k; i++) if (n[i]) { cx[i] = s[i][0] / n[i]; cy[i] = s[i][1] / n[i]; cz[i] = s[i][2] / n[i]; } else { float *q = p[rnd() % m]; cx[i] = q[0]; cy[i] = q[1]; cz[i] = q[2]; }
   }
@@ -36,6 +43,7 @@ int main(int argc, char **v) {
   for (int i = 0; i < M; i++) { unsigned char *q = pic + rnd() % N * 3; for (int j = 0; j < 3; j++) p[i][j] = q[j] * WT[j]; }
   fit(p, M, 128, few); qsort(few, 128, 3, light);
   for (int i = 0; i < 128; i++) { cx[i] = few[i * 3] * WT[0]; cy[i] = few[i * 3 + 1] * WT[1]; cz[i] = few[i * 3 + 2] * WT[2]; }
+  ready(128);
   for (int i = 0; i < N; i++) { idx[i] = nearest(pic[i * 3] * WT[0], pic[i * 3 + 1] * WT[1], pic[i * 3 + 2] * WT[2], 128); memcpy(flat + i * 3, few + idx[i] * 3, 3); }
   f = fopen(v[2], "wb"); fwrite(pal, 1, 768, f); fclose(f);
   f = fopen(v[3], "wb"); fwrite(flat, 1, sizeof flat, f); fclose(f);

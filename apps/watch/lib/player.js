@@ -38,6 +38,7 @@ export function createPlayer(audio, events, now = () => Date.now()) {
   let stage = null, front = null, back = null, map = null, silent = false
   let k = -1, scene = 0, ready = -1 // picture on the screen, its scene, scene whose start picture lies on the other canvas
   let colors = new Int32Array(256), nextColors = new Int32Array(256)
+  let opened = 0 // seconds: where a clip just opened starts
   let t0 = 0, held = 0, lost = -1 // lost: the scene that is waited for
   let buf = null, words = null, from = 0, to = 0
   let job = null, asked = -1 // start picture being copied: { s, copy }, and the last scene prepare() was called for
@@ -235,14 +236,15 @@ export function createPlayer(audio, events, now = () => Date.now()) {
 
   return {
     stat,
-    /** Open a .dcv file; it starts when view() has told where to draw. */
-    load(name, asset, key) {
+    /** Open a .dcv file; it starts when view() has told where to draw, with the scene that holds second sec. */
+    load(name, asset, key, sec) {
       this.unload()
       file = fsx.open(name, asset)
       if (!file) throw new Error('File not found')
       const n = headerSize(new Uint8Array(file.read(new ArrayBuffer(HEAD), 0, HEAD)))
       v = parseHeader(file.read(new ArrayBuffer((n + 3) & ~3), 0, n))
       id = key
+      opened = sec || 0
       fsx.mkdir(DIR)
       for (let i = 0; i < FOLDS; i++) fsx.mkdir(PICTURES + i)
       buf = new ArrayBuffer(Math.max(CHUNK, (v.maxFrame + 3) & ~3)); words = new Uint16Array(buf)
@@ -258,7 +260,7 @@ export function createPlayer(audio, events, now = () => Date.now()) {
     view(next) {
       quit()
       const fresh = !stage, still = !fresh && (phase === 'pause' || phase === 'done') ? 'pause' : ''
-      const s = fresh ? 0 : sceneOf(v, Math.min(v.n - 1, Math.floor(position() * v.fps + 0.01)))
+      const s = sceneOf(v, Math.min(v.n - 1, Math.floor((fresh ? opened : position()) * v.fps + 0.01)))
       stage = next
       front = next.canvases[0]; back = next.canvases[1]
       map = mapping({ ...next.box, side: next.side }, next.w, next.h)

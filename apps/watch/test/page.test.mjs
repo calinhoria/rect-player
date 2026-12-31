@@ -3,7 +3,7 @@ import { registerHooks } from 'node:module'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-const U = globalThis.U = { all: [], page: null, calls: [], files: new Map(), vol: 40, later: [], back: 0 }
+const U = globalThis.U = { at: {}, all: [], page: null, calls: [], files: new Map(), vol: 40, later: [], back: 0 }
 U.asset = readFileSync(new URL('../glyphs.bin', import.meta.url))
 const lib = new URL('../', import.meta.url).href
 const mock = {
@@ -26,9 +26,10 @@ export const statSync = ({ path }) => { const f = U.files.get(path); return f &&
 export const readSync = ({ fd, buffer, options: o }) => { const p = o.position || 0; new Uint8Array(buffer, o.offset, o.length).set(open.get(fd).subarray(p, p + o.length)); return o.length }
 export const writeSync = ({ fd, buffer, options: o }) => { U.files.set(open.get(fd), new Uint8Array(buffer.slice(o.offset, o.offset + o.length))); return o.length }`,
   '../lib/audio': 'export const playAudio = () => {}, stopAudio = () => {}, getVolume = () => globalThis.U.vol, setVolume = (v) => { globalThis.U.vol = v; return true }',
-  '../lib/clips': `export const clock = (s) => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }, listClips = () => ['a', 'b', 'c'].map((id) => ({ id, title: 'Bluey: Magic Xylophone, medium', path: id }))`,
+  '../lib/clips': `export const clock = (s) => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') }, listClips = () => ['a', 'b', 'c'].map((id) => ({ id, title: 'Sunrise over the mountain lake', path: id }))`,
+  '../lib/places': `export const placeOf = (id) => globalThis.U.at[id] || 0, keepPlace = (id, s) => { globalThis.U.at[id] = s }`,
   '../lib/player': `export const createPlayer = (audio, ev) => { const U = globalThis.U, on = (n, s) => (...a) => { U.calls.push([n, ...a]); if (s) ev.phase(s) }; U.ev = ev
-return { stat: {}, position: 131, info: null, pause: on('pause', 'pause'), resume: on('resume', 'play'), seek: on('seek', 'play'), unload() {}, view(s) { U.stage = s; s.show(s.canvases[0]); s.hide(s.canvases[1]) }, load(p) { on('load', 'play')(p); return { duration: 438, w: 16, h: 9 } } } }`,
+return { stat: {}, position: 131, phase: 'play', info: null, pause: on('pause', 'pause'), resume: on('resume', 'play'), seek: on('seek', 'play'), unload() {}, view(s) { U.stage = s; s.show(s.canvases[0]); s.hide(s.canvases[1]) }, load(p, a, i, at) { U.from = at; on('load', 'play')(p); return { duration: 438, w: 16, h: 9 } } } }`,
 }
 registerHooks({
   resolve: (s, c, next) => (mock[s] ? { url: 'mock:' + s, shortCircuit: true } : s === './dcv' ? { url: new URL('../../../packages/codec/dcv.js', import.meta.url).href, shortCircuit: true } : s === '../lib/label' ? { url: lib + 'lib/label.js', shortCircuit: true } : s === './fsx' ? { url: lib + 'lib/fsx.js', shortCircuit: true } : next(s, c)),
@@ -46,9 +47,9 @@ const SCREENS = [...new Map(JSON.parse(readFileSync(new URL('../tools/devices.js
 for (const touch of ['images take touches', 'images take none', 'all layers get them']) for (const [name, width, height] of SCREENS) test(`controls follow the video, every touch does its job: ${name}, ${touch}`, async () => {
   globalThis.SCREEN = { width, height }
   await import(lib + 'page/player.js?' + width + encodeURIComponent(touch))
-  Object.assign(U, { all: [], calls: [], files: new Map(), vol: 40, later: [], back: 0 })
+  Object.assign(U, { at: {}, all: [], calls: [], files: new Map(), vol: 40, later: [], back: 0 })
   const p = U.page, corner = width === height ? width / 2 : Math.round(width * 0.245)
-  p.onInit(JSON.stringify({ id: 'a', title: 'Bluey: Magic Xylophone, medium', path: 'a' }))
+  p.onInit(JSON.stringify({ id: 'a', title: 'Sunrise over the mountain lake', path: 'a' }))
   p.build()
   // a touch belongs to the widget where it began
   let held = []
@@ -114,8 +115,8 @@ for (const touch of ['images take touches', 'images take none', 'all layers get 
     tap(...at('play')); assert.equal(U.calls.at(-1)[0], 'pause')
     layout(what + ' paused')
     tap(...at('play')); assert.equal(U.calls.at(-1)[0], 'resume')
-    tap(...at('fwd')); assert.deepEqual(U.calls.at(-1), ['load', 'b'])
-    open(); tap(...at('back')); assert.deepEqual(U.calls.at(-1), ['load', 'a'])
+    tap(...at('fwd')); assert.deepEqual(U.calls.at(-1), ['load', 'b']); assert.equal(U.at.a, 131, 'the place is kept')
+    open(); tap(...at('back')); assert.deepEqual(U.calls.at(-1), ['load', 'a']); assert.equal(U.from, 131, 'and it goes on there')
     for (const m of ['fill', 'whole']) { open(); tap(...at('fit')); assert.equal(p.mode, side ? (m === 'fill' ? 'turnfill' : 'turn') : m); box(p.mode, 16, 9) }
     // position: follows the finger, jumps once when it leaves
     const { seek, volume } = p.L, n = U.calls.length
@@ -153,4 +154,5 @@ for (const touch of ['images take touches', 'images take none', 'all layers get 
   for (const [w, h] of [[239, 100], [4, 3], [9, 16], [1, 1]]) { p.shape = { w, h }; for (const t of [0, 1, 0, 1]) { p.view(t === 1); box(p.mode, w, h) } }
   // a watch that does not tell its volume shows no slide for it
   U.vol = -1; p.controls(true); assert.equal(p.w.volTrack.vis, false)
+  U.at = {}; p.onDestroy(); assert.equal(U.at.a, 131, 'leaving keeps the place')
 })

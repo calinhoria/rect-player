@@ -6,8 +6,8 @@
     "appType": "app",
     "_pikeCompatibled": 1,
     "version": {
-      "code": 3,
-      "name": "0.3.0"
+      "code": 12,
+      "name": "0.8.1"
     },
     "icon": "icon.png",
     "vender": "zepp",
@@ -16,7 +16,8 @@
   "permissions": [
     "data:os.device.info",
     "device:os.local_storage",
-    "device:media"
+    "device:media",
+    "device:os.ble"
   ],
   "runtime": {
     "apiVersion": {
