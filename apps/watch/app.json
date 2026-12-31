@@ -6,8 +6,8 @@
     "appType": "app",
     "_pikeCompatibled": 1,
     "version": {
-      "code": 12,
-      "name": "0.8.1"
+      "code": 13,
+      "name": "0.8.2"
     },
     "icon": "icon.png",
     "vender": "zepp",
