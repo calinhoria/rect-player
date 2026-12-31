@@ -1,0 +1,18 @@
+{
+  "name": "@rect/watch",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node tools/assets.mjs",
+    "build": "node tools/assets.mjs && zeus build",
+    "bridge": "node tools/assets.mjs && zeus bridge",
+    "test": "node tools/assets.mjs && node --test test/"
+  },
+  "dependencies": {
+    "@zeppos/zml": "0.0.43"
+  },
+  "devDependencies": {
+    "@zeppos/device-types": "^4.0.0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@rect/probe-rect",
+  "version": "0.12.0",
+  "private": true,
+  "type": "module",
+  "description": "Test app: a minute of video drawn on a canvas with rectangles, no picture files",
+  "scripts": {
+    "build": "zeus build",
+    "test": "node --test test/"
+  }
+}

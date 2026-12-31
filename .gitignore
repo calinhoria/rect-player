@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.DS_Store
+library/
+*.log
+.zeus/
+**/native/bin/
+__pycache__/
+
+# videos and what is made from them stay on this computer; the tests play a film ffmpeg draws itself
+*.dcv
+!apps/watch/test/film.dcv
+apps/watch/clips/
+apps/probe*/assets/
+
+# written by apps/watch/tools/assets.mjs
+apps/watch/assets/
+apps/watch/lib/bundled.js
+apps/watch/lib/dcv.js
+
+# compiled tools of the test app
+apps/probe-rect/tools/faces
+apps/probe-rect/tools/rects

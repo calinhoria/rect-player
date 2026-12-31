@@ -1,0 +1,11 @@
+{
+  "name": "@rect/probe-blob",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "Test app: does the watch have Blob, and can it show a picture with it?",
+  "scripts": {
+    "build": "zeus build",
+    "test": "node --test test/"
+  }
+}

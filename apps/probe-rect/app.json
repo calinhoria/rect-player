@@ -1,0 +1,19 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1133751, "appName": "Canvas Video", "appType": "app", "_pikeCompatibled": 1,
+    "version": { "code": 13, "name": "0.12.0" },
+    "icon": "icon.png", "vender": "zepp", "description": "Tries ways to show pictures without storage"
+  },
+  "permissions": ["data:os.device.info", "device:media"],
+  "runtime": { "apiVersion": { "compatible": "3.6", "target": "4.2", "minVersion": "3.6" } },
+  "targets": {
+    "bip-max": {
+      "module": { "page": { "pages": ["page/index"] } },
+      "platforms": [{ "name": "bip-max", "st": "s", "sr": "w432", "dw": 432, "deviceSource": 11206915 }], "designWidth": 432
+    }
+  },
+  "i18n": { "en-US": { "appName": "Canvas Video" } },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

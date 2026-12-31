@@ -1,0 +1,12 @@
+{
+  "name": "@rect/probe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Test app: can the watch play film strips instead of writing every picture?",
+  "scripts": {
+    "assets": "python3 tools/assets.py",
+    "build": "zeus build",
+    "test": "node --test test/"
+  }
+}

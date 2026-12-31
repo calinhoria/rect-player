@@ -1,0 +1,11 @@
+{
+  "name": "@rect/probe-memory",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Test app: is there a folder on the watch that is kept in memory (empty after a restart)?",
+  "scripts": {
+    "build": "zeus build",
+    "test": "node --test test/"
+  }
+}

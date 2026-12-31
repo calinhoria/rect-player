@@ -1,0 +1,948 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1133750,
+    "appName": "Rect Player",
+    "appType": "app",
+    "_pikeCompatibled": 1,
+    "version": {
+      "code": 3,
+      "name": "0.3.0"
+    },
+    "icon": "icon.png",
+    "vender": "zepp",
+    "description": "Plays your videos on the watch"
+  },
+  "permissions": [
+    "data:os.device.info",
+    "device:os.local_storage",
+    "device:media"
+  ],
+  "runtime": {
+    "apiVersion": {
+      "compatible": "3.6",
+      "target": "4.2",
+      "minVersion": "3.6"
+    }
+  },
+  "targets": {
+    "balance-3": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "balance-3",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 11141376
+        },
+        {
+          "name": "balance-3",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 11141377
+        },
+        {
+          "name": "balance-3",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 11141379
+        }
+      ]
+    },
+    "balance-ultra": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "balance-ultra",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 11075840
+        },
+        {
+          "name": "balance-ultra",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 11075841
+        }
+      ]
+    },
+    "bip-max": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 432,
+      "platforms": [
+        {
+          "name": "bip-max",
+          "st": "s",
+          "sr": "w432",
+          "dw": 432,
+          "deviceSource": 11206915
+        }
+      ]
+    },
+    "cheetah-2-ultra": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "cheetah-2-ultra",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 9961728
+        },
+        {
+          "name": "cheetah-2-ultra",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 9961729
+        }
+      ]
+    },
+    "cheetah-2-pro": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 466,
+      "platforms": [
+        {
+          "name": "cheetah-2-pro",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 11010304
+        },
+        {
+          "name": "cheetah-2-pro",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 11010305
+        },
+        {
+          "name": "cheetah-2-pro",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 11010307
+        }
+      ]
+    },
+    "active-3-premium": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 466,
+      "platforms": [
+        {
+          "name": "active-3-premium",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10944768
+        },
+        {
+          "name": "active-3-premium",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10944769
+        },
+        {
+          "name": "active-3-premium",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10944771
+        },
+        {
+          "name": "active-3-premium",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10948867
+        }
+      ]
+    },
+    "trex-ultra-2": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "trex-ultra-2",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10879232
+        },
+        {
+          "name": "trex-ultra-2",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10879233
+        },
+        {
+          "name": "trex-ultra-2",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10879235
+        }
+      ]
+    },
+    "active-max": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "active-max",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10813697
+        },
+        {
+          "name": "active-max",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10813699
+        }
+      ]
+    },
+    "trex-3-pro-44": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 466,
+      "platforms": [
+        {
+          "name": "trex-3-pro-44",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10682624
+        },
+        {
+          "name": "trex-3-pro-44",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10682625
+        },
+        {
+          "name": "trex-3-pro-44",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10682627
+        }
+      ]
+    },
+    "trex-3-pro-48": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "trex-3-pro-48",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10551552
+        },
+        {
+          "name": "trex-3-pro-48",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10551553
+        },
+        {
+          "name": "trex-3-pro-48",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 10551555
+        }
+      ]
+    },
+    "active-2-square": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 390,
+      "platforms": [
+        {
+          "name": "active-2-square",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 10223872
+        },
+        {
+          "name": "active-2-square",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 10223873
+        },
+        {
+          "name": "active-2-square",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 10223875
+        }
+      ]
+    },
+    "balance-2": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "balance-2",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 9568512
+        },
+        {
+          "name": "balance-2",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 9568513
+        },
+        {
+          "name": "balance-2",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 9568515
+        }
+      ]
+    },
+    "bip-6": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 390,
+      "platforms": [
+        {
+          "name": "bip-6",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 9765120
+        },
+        {
+          "name": "bip-6",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 9765121
+        },
+        {
+          "name": "bip-6",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 10158337
+        }
+      ]
+    },
+    "active-2": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 466,
+      "platforms": [
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 8913152
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 8913153
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 8913155
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 8913159
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10092800
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10092801
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10092803
+        },
+        {
+          "name": "active-2",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 10092807
+        }
+      ]
+    },
+    "trex-3": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "trex-3",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8716544
+        },
+        {
+          "name": "trex-3",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8716545
+        },
+        {
+          "name": "trex-3",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8716547
+        }
+      ]
+    },
+    "active": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 390,
+      "platforms": [
+        {
+          "name": "active",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 8323328
+        },
+        {
+          "name": "active",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 8323329
+        }
+      ]
+    },
+    "balance": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "balance",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8519936
+        },
+        {
+          "name": "balance",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8519937
+        },
+        {
+          "name": "balance",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8519939
+        }
+      ]
+    },
+    "cheetah-square": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 390,
+      "platforms": [
+        {
+          "name": "cheetah-square",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 8257793
+        }
+      ]
+    },
+    "cheetah-pro": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 480,
+      "platforms": [
+        {
+          "name": "cheetah-pro",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8126720
+        },
+        {
+          "name": "cheetah-pro",
+          "st": "r",
+          "sr": "w480",
+          "dw": 480,
+          "deviceSource": 8126721
+        }
+      ]
+    },
+    "cheetah-round": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 454,
+      "platforms": [
+        {
+          "name": "cheetah-round",
+          "st": "r",
+          "sr": "w454",
+          "dw": 454,
+          "deviceSource": 8192256
+        },
+        {
+          "name": "cheetah-round",
+          "st": "r",
+          "sr": "w454",
+          "dw": 454,
+          "deviceSource": 8192257
+        }
+      ]
+    },
+    "trex-ultra": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 454,
+      "platforms": [
+        {
+          "name": "trex-ultra",
+          "st": "r",
+          "sr": "w454",
+          "dw": 454,
+          "deviceSource": 6553856
+        },
+        {
+          "name": "trex-ultra",
+          "st": "r",
+          "sr": "w454",
+          "dw": 454,
+          "deviceSource": 6553857
+        }
+      ]
+    },
+    "gtr-4": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 466,
+      "platforms": [
+        {
+          "name": "gtr-4",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 7930112
+        },
+        {
+          "name": "gtr-4",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 7930113
+        },
+        {
+          "name": "gtr-4",
+          "st": "r",
+          "sr": "w466",
+          "dw": 466,
+          "deviceSource": 7864577
+        }
+      ]
+    },
+    "gts-4": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 390,
+      "platforms": [
+        {
+          "name": "gts-4",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 7995648
+        },
+        {
+          "name": "gts-4",
+          "st": "s",
+          "sr": "w390",
+          "dw": 390,
+          "deviceSource": 7995649
+        }
+      ]
+    },
+    "falcon": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/index",
+            "page/player"
+          ]
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "designWidth": 416,
+      "platforms": [
+        {
+          "name": "falcon",
+          "st": "r",
+          "sr": "w416",
+          "dw": 416,
+          "deviceSource": 414
+        },
+        {
+          "name": "falcon",
+          "st": "r",
+          "sr": "w416",
+          "dw": 416,
+          "deviceSource": 415
+        }
+      ]
+    }
+  },
+  "i18n": {
+    "en-US": {
+      "appName": "Rect Player"
+    }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

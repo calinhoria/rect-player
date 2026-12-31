@@ -1,0 +1,23 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1133750, "appName": "Reel", "appType": "app", "_pikeCompatibled": 1,
+    "version": { "code": 1, "name": "0.1.0" },
+    "icon": "icon.png", "vender": "zepp", "description": "Plays your videos on the watch"
+  },
+  "permissions": ["data:os.device.info", "device:os.local_storage", "device:media"],
+  "runtime": { "apiVersion": { "compatible": "3.6", "target": "4.2", "minVersion": "3.6" } },
+  "targets": {
+    "bip-max": {
+      "module": { "page": { "pages": ["page/index", "page/player"] }, "app-side": { "path": "app-side/index" }, "setting": { "path": "setting/index" } },
+      "platforms": [{ "name": "bip-max", "st": "s", "sr": "w432", "dw": 432, "deviceSource": 11206915 }], "designWidth": 432
+    },
+    "bip-6": {
+      "module": { "page": { "pages": ["page/index", "page/player"] }, "app-side": { "path": "app-side/index" }, "setting": { "path": "setting/index" } },
+      "platforms": [{ "name": "bip-6", "st": "s", "sr": "w390", "deviceSource": 9765120 }, { "name": "bip-6", "st": "s", "sr": "w390", "deviceSource": 9765121 }, { "name": "bip-6", "st": "s", "sr": "w390", "deviceSource": 10158337 }], "designWidth": 390
+    }
+  },
+  "i18n": { "en-US": { "appName": "Reel" } },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

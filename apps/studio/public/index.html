@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rect Studio</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<style>
+:root { --bg: #f3f3f6; --card: #fff; --ink: #17171a; --soft: #63636e; --line: #d9d9e0; --red: #d6363c; --on: #fff }
+@media (prefers-color-scheme: dark) { :root { --bg: #0e0e11; --card: #1b1b20; --ink: #f4f4f6; --soft: #a3a3ad; --line: #34343c; --red: #d6363c } }
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.4 system-ui, sans-serif }
+main { max-width: 560px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 16px 60px }
+h1 { display: flex; align-items: center; gap: 12px; font-size: 28px; margin: 4px 0 18px }
+section, li { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px }
+button, .pick { display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px; font: 600 17px system-ui, sans-serif; text-align: center; background: var(--red); color: var(--on); cursor: pointer; position: relative }
+.pick:focus-within, button:focus-visible { outline: 3px solid #4aa3ff; outline-offset: 2px }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px }
+ul { list-style: none; margin: 0; padding: 0 }
+li b { display: block; overflow-wrap: anywhere }
+li span { display: block; color: var(--soft); font-size: 15px; overflow-wrap: anywhere }
+.two { display: flex; gap: 10px; margin-top: 12px }
+.two button { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 10px }
+progress { width: 100%; height: 8px; margin-top: 12px; accent-color: var(--red) }
+#say { color: var(--soft); margin: 12px 0 0; font-size: 15px }
+dialog { position: fixed; inset: 0; margin: 0; border: 0; padding: 0; background: #000; color: #fff; max-width: none; max-height: none; width: 100vw; height: 100dvh }
+dialog[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px }
+canvas { background: #000; image-rendering: pixelated; box-shadow: 0 0 0 2px #333; max-width: 92vw; max-height: 74dvh }
+dialog button, dialog .two button { width: auto; padding: 12px 22px; color: #fff; border: 1px solid #55555e; background: transparent }
+</style>
+<main>
+  <h1><img src="icon.svg" alt="" width="44" height="44">Rect Studio</h1>
+  <section>
+    <label class="pick">Choose a video<input type="file" id="file" accept="video/*" multiple></label>
+    <progress id="bar" max="1" value="0" aria-label="Upload" hidden></progress>
+    <p id="say" role="status" hidden></p>
+    <p id="about"></p>
+  </section>
+  <ul id="list"></ul>
+</main>
+<dialog id="view"><canvas id="screen"></canvas><div class="two"><button id="mode">Whole picture</button><button id="close">Close</button></div></dialog>
+<script type="module">
+import { headerSize, mapping, paint, parseHeader, sceneOf } from './dcv.js'
+const base = location.pathname.replace(/\/?$/, '/'), $ = (id) => document.getElementById(id)
+const say = (t) => { $('say').textContent = t; $('say').hidden = !t }
+let timer, last = ''
+
+async function refresh() {
+  clearTimeout(timer)
+  try {
+    const d = await (await fetch(base + 'api/clips')).json()
+    $('about').textContent = d.about
+    const text = JSON.stringify(d.clips)
+    if (text !== last) { last = text; draw(d.clips) }
+    timer = setTimeout(refresh, d.clips.some((c) => c.state === 'waiting' || c.state === 'converting') ? 1500 : 8000)
+  } catch (e) { say('Rect Studio on the computer does not answer.'); timer = setTimeout(refresh, 4000) }
+}
+function draw(clips) {
+  $('list').replaceChildren(...clips.map((c) => {
+    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span')
+    b.textContent = c.title
+    s.textContent = c.state === 'ready' ? `${Math.floor(c.length / 60)}:${String(Math.floor(c.length % 60)).padStart(2, '0')}, ${(c.bytes / 1048576).toFixed(1)} MB. Send it from the Zepp app.`
+      : c.state === 'waiting' ? 'Waiting' : c.state === 'converting' ? 'Converting' : 'Failed: ' + (c.error || 'stopped')
+    li.append(b, s)
+    if (c.state === 'converting') { const p = document.createElement('progress'); p.max = 1; p.value = c.step; p.setAttribute('aria-label', 'Converting'); li.append(p) }
+    const two = document.createElement('div')
+    two.className = 'two'
+    const add = (t, f) => { const q = document.createElement('button'); q.textContent = t; q.onclick = f; two.append(q) }
+    if (c.state === 'ready') add('Preview', () => preview(c))
+    add('Delete', async () => { if (confirm(`Delete "${c.title}" from the computer?`)) { await fetch(base + 'api/clips/' + c.id, { method: 'DELETE' }); refresh() } })
+    li.append(two)
+    return li
+  }))
+}
+const upload = (f) => new Promise((ok) => {
+  const q = new URLSearchParams({ name: f.name }), x = new XMLHttpRequest()
+  x.open('POST', base + 'api/clips?' + q)
+  x.upload.onprogress = (e) => { $('bar').value = e.loaded / e.total }
+  x.onload = () => { let m = ''; if (x.status !== 200) { m = 'the upload failed'; try { m = JSON.parse(x.responseText).error } catch (e) {} } ok(m) }
+  x.onerror = () => ok('the connection broke')
+  x.send(f)
+})
+$('file').onchange = async () => {
+  const files = [...$('file').files]
+  $('file').value = ''
+  $('bar').hidden = false
+  for (const f of files) {
+    say(`Uploading ${f.name}`)
+    const err = await upload(f)
+    if (err) { $('bar').hidden = true; return say(`${f.name}: ${err}`) }
+    refresh()
+  }
+  $('bar').hidden = true
+  say('')
+}
+
+// preview: the watch's own drawing code, on a canvas as large as its screen
+let stop = () => {}, mode = 0
+const MODES = ['Whole picture', 'Fill the screen', 'Turned, whole picture', 'Turned, fill the screen'], SW = 432, SH = 514 // Bip Max
+async function preview(c) {
+  const buf = await (await fetch(base + 'api/clips/' + c.id + '/file')).arrayBuffer()
+  let v
+  try { v = parseHeader(buf.slice(0, headerSize(new Uint8Array(buf)))) } catch (e) { return say(`"${c.title}" was made for an earlier version. Upload the video again.`) }
+  const words = new Uint16Array(buf, 0, buf.byteLength >> 1), cv = $('screen'), out = cv.getContext('2d')
+  cv.width = SW; cv.height = SH
+  cv.style.borderRadius = `${(106 / SW) * 100}% / ${(106 / SH) * 100}%`
+  const pen = { drawRect(p) { out.fillStyle = '#' + p.color.toString(16).padStart(6, '0'); out.fillRect(p.x1, p.y1, p.x2 - p.x1 + 1, p.y2 - p.y1 + 1) } }
+  const sound = v.audioLen ? new Audio(URL.createObjectURL(new Blob([new Uint8Array(buf, v.audioAt, v.audioLen)], { type: 'audio/mpeg' }))) : null
+  const starts = new Map(), start = (s, side) => { // the ready picture of a scene
+    const key = s * 2 + side, t = s * 6 + 2 + side * 2
+    if (!starts.has(key)) starts.set(key, createImageBitmap(new Blob([new Uint8Array(buf, v.table[t], v.table[t + 1])], { type: 'image/png' })))
+    return starts.get(key)
+  }
+  let k = -1, scene = -1, colors, box, map, raf = 0, on = true, t0 = performance.now()
+  const view = () => {
+    const side = mode > 1, vw = side ? v.h : v.w, vh = side ? v.w : v.h, z = (mode & 1 ? Math.max : Math.min)(SW / vw, SH / vh), w = Math.round(vw * z), h = Math.round(vh * z)
+    box = { x: Math.round((SW - w) / 2), y: Math.round((SH - h) / 2), w, h, side }
+    map = mapping(box, SW, SH)
+    scene = -1
+    out.fillStyle = '#000'; out.fillRect(0, 0, SW, SH)
+    $('mode').textContent = MODES[mode]
+  }
+  $('mode').onclick = () => { mode = (mode + 1) % MODES.length; view() }
+  view()
+  const frame = async () => {
+    const t = sound && !sound.paused ? sound.currentTime : (performance.now() - t0) / 1000, cur = Math.min(v.n - 1, Math.floor(t * v.fps)), s = sceneOf(v, cur)
+    if (s !== scene || cur < k) {
+      const pic = await start(s, box.side ? 1 : 0)
+      if (!on) return
+      if (s + 1 < v.scenes) start(s + 1, box.side ? 1 : 0)
+      out.imageSmoothingEnabled = false
+      out.drawImage(pic, box.x, box.y, box.w, box.h)
+      scene = s; colors = new Uint32Array(buf, v.table[s * 6 + 1], 256); k = v.table[s * 6] - 1
+    }
+    while (k < cur) { const q = v.offs[++k] >> 1; paint(pen, words, q + 1, words[q] & 0x7fff, colors, map) }
+    if (cur === v.n - 1 && (!sound || sound.ended || sound.paused)) { t0 = performance.now(); if (sound) sound.play().catch(() => {}) }
+    if (on) raf = requestAnimationFrame(frame)
+  }
+  stop = () => { on = false; cancelAnimationFrame(raf); if (sound) { sound.pause(); URL.revokeObjectURL(sound.src) } stop = () => {} }
+  $('view').showModal()
+  if (sound) sound.play().catch(() => {})
+  frame()
+}
+$('close').onclick = () => $('view').close()
+$('view').onclose = () => stop()
+refresh()
+</script>
+</html>

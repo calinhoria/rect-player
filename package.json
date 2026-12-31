@@ -1,0 +1,20 @@
+{
+  "name": "rect-player",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Video on Amazfit / Zepp OS watches: codec, encoder, phone upload page and watch player",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "scripts": {
+    "start": "node apps/studio/server.mjs",
+    "test": "npm test -w @rect/watch",
+    "rect": "node packages/encoder/bin/rect.mjs",
+    "youtube": "node packages/encoder/bin/youtube.mjs"
+  }
+}

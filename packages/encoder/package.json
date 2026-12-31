@@ -1,0 +1,1 @@
+{ "name": "@rect/encoder", "version": "0.1.0", "private": true, "type": "module", "main": "src/index.js", "bin": { "rect": "bin/rect.mjs" }, "dependencies": { "@rect/codec": "0.1.0" } }

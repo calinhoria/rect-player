@@ -1,0 +1,1 @@
+{ "name": "@rect/studio", "version": "0.1.0", "private": true, "type": "module", "main": "server.mjs", "scripts": { "start": "node server.mjs" }, "dependencies": { "@rect/encoder": "0.1.0", "@rect/codec": "0.1.0" } }
